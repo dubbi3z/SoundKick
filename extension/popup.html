@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SoundKick</title><link rel="stylesheet" href="popup.css"></head><body>
+<h1>SoundKick</h1><p>Local music requests for your Kick stream.</p>
+<label>Companion pairing key<input id="pair" type="password" autocomplete="off"></label>
+<button id="pairButton">Pair companion</button><button id="open">Open controller</button>
+<hr><label>Kick channel slug<input id="channel" autocomplete="off"></label>
+<label>Kick broadcaster user ID<input id="broadcaster" inputmode="numeric"></label>
+<label>SoundCloud OAuth access token<input id="sc" type="password" autocomplete="off"></label>
+<label>Kick user OAuth token (chat:write, channel:read)<input id="kick" type="password" autocomplete="off"></label>
+<button id="connect">Connect providers</button><button id="disconnect">Disconnect locally</button><button id="revoke">Revoke SoundCloud app access</button>
+<hr><button id="monitor">Monitor this SoundCloud tab</button><button id="unmonitor">Stop monitoring</button>
+<p>Keep the controller tab open for embedded playback. API tokens remain in companion memory; the pairing key stays in browser session storage.</p>
+<p id="status" role="status"></p><footer>GPLv3 · No warranty · Source and license in the package.</footer>
+<script src="popup.js"></script></body></html>

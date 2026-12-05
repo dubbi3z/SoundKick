@@ -1,0 +1,381 @@
+TAP version 13
+# Subtest: parser: Song by Artist
+ok 1 - parser: Song by Artist
+  ---
+  duration_ms: 2.151423
+  ...
+# Subtest: parser:  Song BY Artist 
+ok 2 - parser:  Song BY Artist 
+  ---
+  duration_ms: 0.148763
+  ...
+# Subtest: parser: Song - Artist
+ok 3 - parser: Song - Artist
+  ---
+  duration_ms: 0.135269
+  ...
+# Subtest: parser: Song by Artist by Name
+ok 4 - parser: Song by Artist by Name
+  ---
+  duration_ms: 0.113553
+  ...
+# Subtest: parser: No delimiter
+ok 5 - parser: No delimiter
+  ---
+  duration_ms: 0.243729
+  ...
+# Subtest: parser:  by Artist
+ok 6 - parser:  by Artist
+  ---
+  duration_ms: 0.110866
+  ...
+# Subtest: parser: Song - 
+ok 7 - parser: Song - 
+  ---
+  duration_ms: 0.084543
+  ...
+# Subtest: reject URL http://soundcloud.com/a/b
+ok 8 - reject URL http://soundcloud.com/a/b
+  ---
+  duration_ms: 1.815364
+  ...
+# Subtest: reject URL https://evil.com/a
+ok 9 - reject URL https://evil.com/a
+  ---
+  duration_ms: 0.208155
+  ...
+# Subtest: reject URL https://soundcloud.com.evil.com/a
+ok 10 - reject URL https://soundcloud.com.evil.com/a
+  ---
+  duration_ms: 0.182612
+  ...
+# Subtest: reject URL https://me:password@soundcloud.com/a/b
+ok 11 - reject URL https://me:password@soundcloud.com/a/b
+  ---
+  duration_ms: 0.162187
+  ...
+# Subtest: reject URL https://soundcloud.com:444/a/b
+ok 12 - reject URL https://soundcloud.com:444/a/b
+  ---
+  duration_ms: 0.157793
+  ...
+# Subtest: reject URL javascript:alert(1)
+ok 13 - reject URL javascript:alert(1)
+  ---
+  duration_ms: 0.1073
+  ...
+# Subtest: reject URL https://soundcloud.com/
+ok 14 - reject URL https://soundcloud.com/
+  ---
+  duration_ms: 0.148995
+  ...
+# Subtest: reject URL https://soundcloud.com/a/b?secret_token=secret
+ok 15 - reject URL https://soundcloud.com/a/b?secret_token=secret
+  ---
+  duration_ms: 0.460284
+  ...
+# Subtest: valid URL strips fragment
+ok 16 - valid URL strips fragment
+  ---
+  duration_ms: 0.217649
+  ...
+# Subtest: requests default off
+ok 17 - requests default off
+  ---
+  duration_ms: 0.420968
+  ...
+# Subtest: queue limits and duplicate prevention
+ok 18 - queue limits and duplicate prevention
+  ---
+  duration_ms: 0.955245
+  ...
+# Subtest: remove cannot affect another user
+ok 19 - remove cannot affect another user
+  ---
+  duration_ms: 0.222589
+  ...
+# Subtest: accept and deny lifecycle
+ok 20 - accept and deny lifecycle
+  ---
+  duration_ms: 0.29146
+  ...
+# Subtest: edit pending request
+ok 21 - edit pending request
+  ---
+  duration_ms: 0.218378
+  ...
+# Subtest: restoring queue never enables requests
+ok 22 - restoring queue never enables requests
+  ---
+  duration_ms: 0.108346
+  ...
+# Subtest: view is isolated from mutable queue
+ok 23 - view is isolated from mutable queue
+  ---
+  duration_ms: 0.174995
+  ...
+# Subtest: artist metadata preferred over uploader
+ok 24 - artist metadata preferred over uploader
+  ---
+  duration_ms: 0.168853
+  ...
+# Subtest: reject invalid track {"kind":"playlist","urn":"soundcloud:playlists:1"}
+ok 25 - reject invalid track {"kind":"playlist","urn":"soundcloud:playlists:1"}
+  ---
+  duration_ms: 0.124915
+  ...
+# Subtest: reject invalid track {"access":"blocked"}
+ok 26 - reject invalid track {"access":"blocked"}
+  ---
+  duration_ms: 0.073926
+  ...
+# Subtest: reject invalid track {"access":"preview"}
+ok 27 - reject invalid track {"access":"preview"}
+  ---
+  duration_ms: 0.064373
+  ...
+# Subtest: reject invalid track {"sharing":"private"}
+ok 28 - reject invalid track {"sharing":"private"}
+  ---
+  duration_ms: 0.064296
+  ...
+# Subtest: reject invalid track {"streamable":false}
+ok 29 - reject invalid track {"streamable":false}
+  ---
+  duration_ms: 0.08255
+  ...
+# Subtest: reject invalid track {"duration":9999999}
+ok 30 - reject invalid track {"duration":9999999}
+  ---
+  duration_ms: 0.063805
+  ...
+# Subtest: reject invalid track {"urn":null}
+ok 31 - reject invalid track {"urn":null}
+  ---
+  duration_ms: 0.091828
+  ...
+# Subtest: chat normalization ignores ordinary messages
+ok 32 - chat normalization ignores ordinary messages
+  ---
+  duration_ms: 0.361801
+  ...
+# Subtest: chat normalization requires stable sender
+ok 33 - chat normalization requires stable sender
+  ---
+  duration_ms: 0.149901
+  ...
+# Subtest: chat aliases are case insensitive
+ok 34 - chat aliases are case insensitive
+  ---
+  duration_ms: 0.217617
+  ...
+# Subtest: chat request queues pending and acknowledges
+ok 35 - chat request queues pending and acknowledges
+  ---
+  duration_ms: 2.289746
+  ...
+# Subtest: duplicate chat delivery does not enqueue twice
+ok 36 - duplicate chat delivery does not enqueue twice
+  ---
+  duration_ms: 0.396571
+  ...
+# Subtest: cooldown prevents chat floods
+ok 37 - cooldown prevents chat floods
+  ---
+  duration_ms: 0.243319
+  ...
+# Subtest: current is actual playback, not queue head
+ok 38 - current is actual playback, not queue head
+  ---
+  duration_ms: 0.238646
+  ...
+# Subtest: playing announces metadata once per track
+ok 39 - playing announces metadata once per track
+  ---
+  duration_ms: 0.313059
+  ...
+# Subtest: accept does not falsely announce playback
+ok 40 - accept does not falsely announce playback
+  ---
+  duration_ms: 0.380541
+  ...
+# Subtest: finish consumes accepted matching track
+ok 41 - finish consumes accepted matching track
+  ---
+  duration_ms: 1.252021
+  ...
+# Subtest: unknown action is rejected
+ok 42 - unknown action is rejected
+  ---
+  duration_ms: 0.46671
+  ...
+# Subtest: enable requires boolean
+ok 43 - enable requires boolean
+  ---
+  duration_ms: 0.310488
+  ...
+# Subtest: serial queue survives a rejected action
+ok 44 - serial queue survives a rejected action
+  ---
+  duration_ms: 0.305847
+  ...
+# Subtest: disabled requests do not spend SoundCloud quota
+ok 45 - disabled requests do not spend SoundCloud quota
+  ---
+  duration_ms: 0.229112
+  ...
+# Subtest: rejected viewer requests receive an explanation
+ok 46 - rejected viewer requests receive an explanation
+  ---
+  duration_ms: 0.185651
+  ...
+# Subtest: SoundCloud uses correct auth and pagination
+ok 47 - SoundCloud uses correct auth and pagination
+  ---
+  duration_ms: 2.32354
+  ...
+# Subtest: SoundCloud empty results are clear errors
+ok 48 - SoundCloud empty results are clear errors
+  ---
+  duration_ms: 0.638954
+  ...
+# Subtest: SoundCloud rejects foreign API hosts
+ok 49 - SoundCloud rejects foreign API hosts
+  ---
+  duration_ms: 0.322283
+  ...
+# Subtest: Kick send uses official endpoint not session API
+ok 50 - Kick send uses official endpoint not session API
+  ---
+  duration_ms: 0.777255
+  ...
+# Subtest: Kick throttles repeated output
+ok 51 - Kick throttles repeated output
+  ---
+  duration_ms: 0.319729
+  ...
+# Subtest: Kick requires user OAuth not app tokens
+ok 52 - Kick requires user OAuth not app tokens
+  ---
+  duration_ms: 0.263493
+  ...
+# Subtest: read 429 backs off with bounded retries
+ok 53 - read 429 backs off with bounded retries
+  ---
+  duration_ms: 18.345145
+  ...
+# Subtest: writes are not retried on 429
+ok 54 - writes are not retried on 429
+  ---
+  duration_ms: 0.423194
+  ...
+# Subtest: 401 is not infinitely retried
+ok 55 - 401 is not infinitely retried
+  ---
+  duration_ms: 0.431217
+  ...
+# Subtest: long Retry-After surfaces 429 instead of hammering
+ok 56 - long Retry-After surfaces 429 instead of hammering
+  ---
+  duration_ms: 0.679657
+  ...
+# Subtest: loopback API authentication, origin, validation, and no secret leaks
+    # Subtest: rejects unauthenticated API
+    ok 1 - rejects unauthenticated API
+      ---
+      duration_ms: 33.494051
+      ...
+    # Subtest: rejects arbitrary origins even with bearer
+    ok 2 - rejects arbitrary origins even with bearer
+      ---
+      duration_ms: 4.661576
+      ...
+    # Subtest: rejects DNS rebinding host
+    ok 3 - rejects DNS rebinding host
+      ---
+      duration_ms: 8.03717
+      ...
+    # Subtest: requires JSON content type
+    ok 4 - requires JSON content type
+      ---
+      duration_ms: 7.055814
+      ...
+    # Subtest: rejects malformed JSON
+    ok 5 - rejects malformed JSON
+      ---
+      duration_ms: 4.323041
+      ...
+    # Subtest: refuses writes before connecting
+    ok 6 - refuses writes before connecting
+      ---
+      duration_ms: 3.163971
+      ...
+    # Subtest: connect accepts both tokens in offline fixture only
+    ok 7 - connect accepts both tokens in offline fixture only
+      ---
+      duration_ms: 13.615778
+      ...
+    # Subtest: state never contains provider credentials
+    ok 8 - state never contains provider credentials
+      ---
+      duration_ms: 3.55305
+      ...
+    # Subtest: disconnect is local and clears connection
+    ok 9 - disconnect is local and clears connection
+      ---
+      duration_ms: 4.96624
+      ...
+    # Subtest: controller CSP does not allow remote script
+    ok 10 - controller CSP does not allow remote script
+      ---
+      duration_ms: 2.581269
+      ...
+    # Subtest: relay CSP is separated from controller
+    ok 11 - relay CSP is separated from controller
+      ---
+      duration_ms: 6.061872
+      ...
+    # Subtest: no directory/file catch-all
+    ok 12 - no directory/file catch-all
+      ---
+      duration_ms: 2.275504
+      ...
+    1..12
+ok 57 - loopback API authentication, origin, validation, and no secret leaks
+  ---
+  duration_ms: 109.705372
+  ...
+# Subtest: concurrent refreshes spend single-use refresh token once
+ok 58 - concurrent refreshes spend single-use refresh token once
+  ---
+  duration_ms: 7.43428
+  ...
+# Subtest: 401 refreshes once and retries with new header
+ok 59 - 401 refreshes once and retries with new header
+  ---
+  duration_ms: 0.503114
+  ...
+# Subtest: failed refresh does not reuse possibly consumed token
+ok 60 - failed refresh does not reuse possibly consumed token
+  ---
+  duration_ms: 0.536035
+  ...
+# Subtest: token-only mode fails clearly without refresh credentials
+ok 61 - token-only mode fails clearly without refresh credentials
+  ---
+  duration_ms: 0.163558
+  ...
+# Subtest: clear discards access, secret, and refresh
+ok 62 - clear discards access, secret, and refresh
+  ---
+  duration_ms: 0.135561
+  ...
+1..62
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 548.254404

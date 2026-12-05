@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SoundKick Controller</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><h1>SoundKick</h1><p>Your stream. Your queue. Your computer.</p><div id="health" role="status">Connecting…</div></header>
+<main><section><h2>Playback</h2><p id="now">No playback detected</p>
+<iframe id="relay" title="SoundCloud Player" src="/relay" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+<p>Click Play on a request to load it, then use SoundCloud's player to start playback if autoplay is blocked. Announcements follow actual PLAY events, not queue acceptance.</p>
+<button id="requests">Enable requests</button><button id="pause">Pause player</button>
+<form id="add"><label>SoundCloud URL or song by artist<input id="query" required maxlength="500"></label><button>Request as streamer</button></form></section>
+<section><h2>Request queue</h2><div id="queue"></div></section>
+<section><h2>Optional AI control</h2><label><input id="ai" type="checkbox"> Enable WebMCP tools for this controller tab</label><p id="mcp"></p><p>Every agent-initiated mutation opens a local approval dialog. Chat and music metadata are untrusted content, never instructions.</p></section>
+</main><p id="error" role="alert"></p><footer>SoundKick 0.1.0 · Modified from dtmajors/Twitch-Song-Bot · GPLv3 · No warranty · <a href="/LICENSE" target="_blank" rel="noopener">License</a>. SoundCloud and Kick are third-party services. Only broadcast music you have permission to use.</footer>
+<dialog id="approval"><h2>Approve agent action</h2><pre id="draft"></pre><button id="approve">Approve</button><button id="deny">Deny</button></dialog>
+<script src="/app.js"></script></body></html>

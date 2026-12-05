@@ -1,0 +1,20 @@
+SoundKick — modifications dated 2026-12-04.
+Based on dtmajors/Twitch-Song-Bot:
+https://github.com/dtmajors/Twitch-Song-Bot
+Reviewed commit: f36f09d4d6f62f996ac21d063010126c22dd2547
+Upstream song_request_bot.py blob: 683cc523d7c560d46ddcf9fe47975efa2f32d144
+Upstream LICENSE blob: f288702d2fa16d3cdf0035b15a9fcbc552cd88e7
+
+The parser and requester queue workflow are ported to JavaScript. The upstream
+Python/TwitchIO server, configuration HTML and Twitch authentication are replaced,
+not executed. The package is conveyed under GPL version 3; see LICENSE. No warranty.
+The packaged GPL text is the standard system GPLv3 copy, not a byte-identical copy
+of the repository's license file.
+
+@retconned/kick-js: MIT, retconned; installed separately through npm.
+https://www.npmjs.com/package/@retconned/kick-js
+https://github.com/retconned/kick-js
+Transitive packages retain their respective license notices in node_modules.
+The official SoundCloud widget/API script is loaded at runtime only within an
+isolated web relay; it is not redistributed in the extension archive.
+No affiliation with or endorsement by Kick, SoundCloud, Google or upstream authors.

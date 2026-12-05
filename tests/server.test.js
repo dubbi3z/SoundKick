@@ -1,0 +1,20 @@
+import http from 'node:http';
+import test from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';import {pathToFileURL} from 'node:url';
+import {makeServer} from '../server/main.js';
+test('loopback API authentication, origin, validation, and no secret leaks',async(t)=>{
+ const dir=await mkdtemp(join(tmpdir(),'soundkick-'));const app=await makeServer({port:0,pairToken:'a'.repeat(64),dataDir:pathToFileURL(dir+'/'),offline:true});
+ const base=`http://127.0.0.1:${app.server.address().port}`;const auth={Authorization:'Bearer '+'a'.repeat(64)};
+ t.after(async()=>{await app.close();await rm(dir,{recursive:true,force:true});});
+ await t.test('rejects unauthenticated API',async()=>assert.equal((await fetch(base+'/api/state')).status,401));
+ await t.test('rejects arbitrary origins even with bearer',async()=>assert.equal((await fetch(base+'/api/state',{headers:{...auth,Origin:'https://evil.com'}})).status,403));
+ await t.test('rejects DNS rebinding host',async()=>assert.equal(await new Promise((resolve,reject)=>{http.get(base+'/api/state',{headers:{...auth,Host:'attacker.com'}},r=>{r.resume();resolve(r.statusCode);}).on('error',reject);}),403));
+ await t.test('requires JSON content type',async()=>assert.equal((await fetch(base+'/api/action',{method:'POST',headers:auth,body:'{}'})).status,415));
+ await t.test('rejects malformed JSON',async()=>assert.equal((await fetch(base+'/api/action',{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:'{'})).status,400));
+ await t.test('refuses writes before connecting',async()=>assert.equal((await fetch(base+'/api/action',{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:'{"action":"enable","enabled":true}'})).status,409));
+ await t.test('connect accepts both tokens in offline fixture only',async()=>assert.equal((await fetch(base+'/api/connect',{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({channel:'test',broadcaster:1,soundcloudToken:'SC_PRIVATE_TOKEN',kickToken:'KICK_PRIVATE_TOKEN'})})).status,200));
+ await t.test('state never contains provider credentials',async()=>{const text=await (await fetch(base+'/api/state',{headers:auth})).text();assert(!text.includes('PRIVATE_TOKEN'));assert(!text.includes('a'.repeat(64)));assert(JSON.parse(text).configured);});
+ await t.test('disconnect is local and clears connection',async()=>{await fetch(base+'/api/disconnect',{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:'{}'});const state=await(await fetch(base+'/api/state',{headers:auth})).json();assert.equal(state.configured,false);assert.equal(state.enabled,false);});
+ await t.test('controller CSP does not allow remote script',async()=>{const r=await fetch(base+'/');assert(r.headers.get('content-security-policy').includes("script-src 'self'"));});
+ await t.test('relay CSP is separated from controller',async()=>{const r=await fetch(base+'/relay');assert(r.headers.get('content-security-policy').includes('https://w.soundcloud.com'));});
+ await t.test('no directory/file catch-all',async()=>assert.equal((await fetch(base+'/.data/queue.json',{headers:auth})).status,404));
+});

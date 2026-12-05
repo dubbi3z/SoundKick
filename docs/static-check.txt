@@ -1,0 +1,1 @@
+All JavaScript parsed; manifest resource and permission checks passed.
